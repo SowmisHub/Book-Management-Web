@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Management System</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <h1>📚 Book Management System</h1>
+  </header>
+
+  <div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Add New Book</h2>
+      <form id="addBookForm">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="title" required>
+        </div>
+
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="author" required>
+        </div>
+
+        <div class="form-group">
+          <label>Price ($)</label>
+          <input type="number" id="price" step="0.01" min="0" required>
+        </div>
+
+        <div class="form-group">
+          <label>Cover Image URL</label>
+          <input type="url" id="coverImageURL">
+        </div>
+
+        <button type="submit" class="submit-btn">Add Book</button>
+      </form>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <h2>Book Collection</h2>
+      <div id="bookGrid" class="book-grid">
+        <p class="loading">Loading books...</p>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Update Author Modal -->
+  <div id="updateModal" class="modal-overlay">
+    <div class="modal">
+      <h3>Update Author</h3>
+
+      <div class="form-group">
+        <label>New Author</label>
+        <input type="text" id="newAuthor">
+      </div>
+
+      <input type="hidden" id="updateBookId">
+
+      <div class="modal-actions">
+        <button class="modal-btn modal-btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="modal-btn modal-btn-save" onclick="saveAuthorUpdate()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase + JS -->
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="ui.js"></script>
+  <script type="module" src="app.js"></script>
+
+</body>
+</html>
